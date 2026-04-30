@@ -11,7 +11,7 @@ const nptel_logo = `${BASE}assets/certificates/NPTEL.png`;
 
 // Thumbnails
 const T1 = `${BASE}assets/achievements/1/thumbnail.jpg`;
-const T2 = `${BASE}assets/achievements/2/thumbnail.jpg`;
+const T2 = `${BASE}assets/achievements/2/thumbnail.png`;
 const T3 = `${BASE}assets/achievements/3/thumbnail.jpg`;
 const T4 = `${BASE}assets/achievements/4/thumbnail.jpg`;
 const T5 = `${BASE}assets/achievements/5/thumbnail.png`;
