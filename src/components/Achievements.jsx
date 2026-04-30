@@ -759,23 +759,24 @@ const groupedAchievements = achievements.reduce((acc, achievement) => {
 
 // Custom category order
 const categoryOrder = [
-"Corporate Innovation Program",
 "Hackathon",
+"Corporate Innovation Program",
 "Paper Presentations",
 "Project Expo",
 "Ideathon",
+"Startup Pitch",
 
 ];
 
 // Category display names
 const categoryNames = {
-corporateInnovationProgram: "Corporate Innovation Program",
-hackathons: "Hackathons",
-competitions: "Competitions", 
-certifications: "Certifications",
-projects: "Projects",
-internships: "Internships",
-publications: "Publications"
+  corporateInnovationProgram: "Corporate Innovation Program",
+  hackathons: "Hackathons",
+  competitions: "Competitions", 
+  certifications: "Certifications",
+  projects: "Projects",
+  internships: "Internships",
+  publications: "Publications"
 };
 
 // Sort categories according to custom order

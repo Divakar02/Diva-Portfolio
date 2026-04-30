@@ -7,7 +7,7 @@ import { MdEmail } from "react-icons/md";
 import { socialLinks } from "../constants";
 const Hero = () => {
 
-  const cutout_img = `${import.meta.env.BASE_URL}assets/cutout/cutout.jpg`;
+  const cutout_img = `${import.meta.env.BASE_URL}assets/cutout/cutout.jpeg`;
   const [activeSection, setActiveSection] = useState('home');
   const [showSocialIcons, setShowSocialIcons] = useState(false);
 
@@ -480,7 +480,7 @@ const Hero = () => {
 
               {/* Enhanced LinkedIn Icon */}
               <motion.a
-                href="https://www.linkedin.com/in/divakar-ejilan-803658289/"
+                href="https://www.linkedin.com/in/divakar-ejilan//"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="relative w-14 h-14 rounded-xl flex items-center justify-center backdrop-blur-md border border-white/20 hover:border-secondary/50 transition-all duration-300 bg-white/10 group"
@@ -639,7 +639,7 @@ const Hero = () => {
 
           {/* LinkedIn Icon */}
           <motion.a
-            href="https://www.linkedin.com/in/divakar-ejilan-803658289/"
+            href="https://www.linkedin.com/in/divakar-ejilan//"
             target="_blank"
             rel="noopener noreferrer"
             className="w-12 h-12 rounded-lg flex items-center justify-center text-white backdrop-blur-sm border border-white/20 hover:border-secondary/50 transition-all duration-300 bg-white/10"

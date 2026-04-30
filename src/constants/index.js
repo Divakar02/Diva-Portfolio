@@ -5,20 +5,53 @@ import {  flutter,
   nptel_python,
   ocean_logo,
   nptel_logo,
-  T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12,
-  C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12,
+  T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12,T13,T14,
+  C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12,C13,C14,
   I11, I12, I13, I21, I22, I23, I31, I32, I33,
   I41, I42, I43, I51, I52, I53, I61, I62, I63,
   I71, I72, I73, I81, I82, I83, I91, I92, I93,
   I101, I102, I103, I111, I112, I113,
   I121, I122, I123,
+  I131, I132, I133,
+  I141, I142, I143,
   P11, P12, P13, P14, P15, P16, P17, P18,
  P21, P22, P23, P24, P25,
- P31, P32, P33, P34, P35, P36} from "./images";
+ P31, P32, P33, P34, P35, P36,
+  cardia1, cardia2,cardia3,cardia4,cardia5,
+} from "./images";
 
 const projects = [
   {
     id: 1,
+    name: "CARDIA: AI-Powered Wearable Cardiac Health Monitoring System",
+    description: "An intelligent wearable device that monitors heart health and predicts cardiac risks using AI and real-time biometric data.",
+    detailedDescription: "CARDIA is a wearable healthcare system designed to continuously monitor, analyze, and predict cardiovascular conditions using artificial intelligence and real-time sensor data. Integrated into a compact wearable device, it captures biometric inputs such as heart rate, ECG patterns, and physical activity levels. The system applies machine learning models to detect anomalies and predict potential cardiac risks at an early stage. With cloud connectivity, users and healthcare providers can access real-time insights, track historical health trends, and receive personalized recommendations. In critical situations, CARDIA can trigger instant emergency alerts, making it a powerful tool for preventive and continuous cardiac care.",
+    tags: [
+      { name: "React", color: "text-blue-400" },
+      { name: "Node.js", color: "text-green-400" },
+      { name: "Python", color: "text-yellow-400" },
+      { name: "Machine Learning", color: "text-purple-400" },
+      { name: "IoT", color: "text-orange-400" },
+      { name: "Wearable Tech", color: "text-pink-400" }
+    ],
+    images: [
+      cardia1, cardia2,cardia3,cardia4,cardia5
+    ],
+    github_link: "https://github.com/Divakar02/", // Replace with actual repo
+    date: "2025-02-01",
+    status: "Working Prototype",
+    features: [
+      "Wearable device for continuous real-time heart rate and ECG monitoring",
+      "AI-based cardiac risk prediction and anomaly detection",
+      "Personalized health insights and lifestyle recommendations",
+      "Emergency alert system for critical heart conditions",
+      "Cloud-based storage for medical history and analytics",
+      "User-friendly dashboard for continuous health tracking",
+      "Seamless integration with wearable sensors and mobile devices"
+    ]
+  },
+  {
+    id: 2,
     name: "AI & Blockchain Empowered CCTV Surveillance for Public Safety",
     description: "An AI-powered smart surveillance system with tamper-proof evidence storage and natural language footage search.",
     detailedDescription: "This project enhances public safety by integrating AI for real-time crime detection through CCTV analysis, drastically reducing response time. It ensures tamper-proof digital evidence using blockchain smart contracts and dual-layer hashing. Investigators can retrieve critical footage using natural language queries, while a tactical monitoring grid auto-fetches nearby feeds, geotags incidents, and alerts authorities for immediate action.",
@@ -43,7 +76,7 @@ const projects = [
     ]
   },
   {
-  id: 2,
+  id: 3,
   name: "Local Product Locator (LPL)",
   description: "A smart geolocation-based platform for comparing local product prices, stock availability, and shop details in real-time.",
   detailedDescription: "Local Product Locator (LPL) transforms the shopping experience by providing real-time updates on stock availability, dynamic price comparisons across local stores, and virtual shop insights. It leverages Firebase and Flutter to offer seamless access via web and mobile platforms. With integrated Google Maps, buyers can geolocate nearby sellers, analyze product ratings, and communicate through a two-way interface. Inspired by a real-life challenge, LPL bridges the gap between customers and local vendors, ensuring smarter and quicker purchasing decisions.",
@@ -69,35 +102,35 @@ const projects = [
     "Multi-platform support for mobile and web"
   ]
 },
-{
-  id: 3,
-  name: "Infinite Health: AI-Powered Virtual Medical Assistant",
-  description: "A comprehensive digital twin of a healthcare system offering rapid rescue, wound analysis, virtual treatment, and mental health support.",
-  detailedDescription: "Infinite Health is an intelligent healthcare assistant combining Flutter, AI, and cloud technologies to provide instant medical insights, emergency response, medicine tracking, and mental health care. Core features include Wound Analyzer (text/image-based diagnostics), Virtual Treatment modules, real-time ambulance tracking, and Neighborhood Medico with a two-way interface for medicine availability, price, and location. Integrated with AI mental health bots and GraphQL for virtual doctor services, this app empowers users with reliable, futuristic healthcare access from the palm of their hand.",
-  tags: [
-    { name: "Flutter", color: "text-blue-400" },
-    { name: "Firebase", color: "text-yellow-400" },
-    { name: "Python", color: "text-green-400" },
-    { name: "Dart", color: "text-cyan-400" },
-    { name: "AI", color: "text-pink-400" },
-    { name: "VR", color: "text-purple-400" }
-  ],
-  images: [
-    P31, P32, P33, P34, P35, P36
-  ],
-  github_link: "https://github.com/Divakar02/", // Replace with actual if exists
-  date: "2025-01-15",
-  status: "Working Prototype",
-  features: [
-    "Wound Analyzer: Submit medical symptoms via text/image and receive AI-based diagnostic suggestions",
-    "Virtual Medical Treatment: Auto-treatment suggestion and medicine recommendation via 3D modeling",
-    "Neighborhood Medico: Track nearby medicine availability, prices, and shop locations",
-    "Rapid Rescue: Book verified ambulances, live-track them, and confirm emergency situations",
-    "Health Record Management: Store, access, and track medical reports securely",
-    "Mental Health AI: Emotional support and self-awareness via Kore.ai-powered chatbot",
-    "Doctor Appointment & Vaccination: Book appointments and locate vaccine centers easily"
-  ]
-},
+  {
+    id: 4,
+    name: "Infinite Health: AI-Powered Virtual Medical Assistant",
+    description: "A comprehensive digital twin of a healthcare system offering rapid rescue, wound analysis, virtual treatment, and mental health support.",
+    detailedDescription: "Infinite Health is an intelligent healthcare assistant combining Flutter, AI, and cloud technologies to provide instant medical insights, emergency response, medicine tracking, and mental health care. Core features include Wound Analyzer (text/image-based diagnostics), Virtual Treatment modules, real-time ambulance tracking, and Neighborhood Medico with a two-way interface for medicine availability, price, and location. Integrated with AI mental health bots and GraphQL for virtual doctor services, this app empowers users with reliable, futuristic healthcare access from the palm of their hand.",
+    tags: [
+      { name: "Flutter", color: "text-blue-400" },
+      { name: "Firebase", color: "text-yellow-400" },
+      { name: "Python", color: "text-green-400" },
+      { name: "Dart", color: "text-cyan-400" },
+      { name: "AI", color: "text-pink-400" },
+      { name: "VR", color: "text-purple-400" }
+    ],
+    images: [
+      P31, P32, P33, P34, P35, P36
+    ],
+    github_link: "https://github.com/Divakar02/", // Replace with actual if exists
+    date: "2025-01-15",
+    status: "Working Prototype",
+    features: [
+      "Wound Analyzer: Submit medical symptoms via text/image and receive AI-based diagnostic suggestions",
+      "Virtual Medical Treatment: Auto-treatment suggestion and medicine recommendation via 3D modeling",
+      "Neighborhood Medico: Track nearby medicine availability, prices, and shop locations",
+      "Rapid Rescue: Book verified ambulances, live-track them, and confirm emergency situations",
+      "Health Record Management: Store, access, and track medical reports securely",
+      "Mental Health AI: Emotional support and self-awareness via Kore.ai-powered chatbot",
+      "Doctor Appointment & Vaccination: Book appointments and locate vaccine centers easily"
+    ]
+  },
 
 
 ];
@@ -264,7 +297,7 @@ const achievements = [
     description: "Developed a GenAI-based decentralized crime records system on Educhain Testnet using Web3 and AI.",
     detailedDescription: "The system leveraged blockchain for immutable crime data storage and GenAI for automated classification and prediction of crime patterns, ensuring transparency and tamper-proof records.",
     images: [I11, I12, I13],
-    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan-803658289",
+    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan/",
     githubUrl: "https://github.com/divakar02",
     tags: ["Web3", "GenAI", "Blockchain", "Educhain"]
   },
@@ -280,7 +313,7 @@ const achievements = [
     description: "Engineered a GenAI-based intelligent video monitoring solution for urban security enhancement.",
     detailedDescription: "The system utilized GenAI to analyze real-time video feeds, detect anomalies, and send proactive alerts for crime prevention and city-wide safety monitoring.",
     images: [I21, I22, I23],
-    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan-803658289",
+    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan/",
     githubUrl: "https://github.com/divakar02",
     tags: ["GenAI", "Security", "Urban Surveillance"]
   },
@@ -296,7 +329,7 @@ const achievements = [
     description: "Built an end-to-end secured smart city surveillance system for women safety.",
     detailedDescription: "This project used deep learning and blockchain to enable secure video surveillance integrated into a MERN-based dashboard for real-time monitoring and alerting.",
     images: [I31, I32, I33],
-    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan-803658289",
+    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan/",
     githubUrl: "https://github.com/divakar02",
     tags: ["Smart City", "Deep Learning", "Blockchain", "Women Safety"]
   },
@@ -312,7 +345,7 @@ const achievements = [
     description: "Built an AI-powered Smart Home Automation using embedded systems.",
     detailedDescription: "Implemented a prototype using voice and sensor integration that controlled home devices intelligently, optimized power, and enhanced security.",
     images: [I41, I42, I43],
-    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan-803658289",
+    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan/",
     githubUrl: "https://github.com/divakar02",
     tags: ["Smart Home", "Embedded", "AI"]
   },
@@ -328,7 +361,7 @@ const achievements = [
     description: "Pitched a startup idea to boost local retailers through an E-commerce model.",
     detailedDescription: "The idea was focused on decentralizing product listings with AI-backed seller verification, empowering local sellers and ensuring sustainable logistics.",
     images: [I51, I52, I53],
-    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan-803658289",
+    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan/",
     githubUrl: "https://github.com/divakar02",
     tags: ["Startup", "E-commerce", "Retail Tech"]
   },
@@ -344,7 +377,7 @@ const achievements = [
     description: "Presented an insightful talk on mathematical ‘pi’ and its real-world applications.",
     detailedDescription: "Covered the evolution of pi, mathematical derivations, and practical usage across engineering domains with real-time simulations.",
     images: [I61, I62, I63],
-    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan-803658289",
+    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan/",
     githubUrl: "https://github.com/divakar02",
     tags: ["Mathematics", "Presentation", "Pi Day"]
   },
@@ -360,7 +393,7 @@ const achievements = [
     description: "Presented an AI-Based Medical Assistant mimicking doctor functionalities.",
     detailedDescription: "Demonstrated AI modules performing patient intake, diagnosis assistance, and medication tracking through an interactive interface.",
     images: [I71, I72, I73],
-    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan-803658289",
+    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan/",
     githubUrl: "https://github.com/divakar02",
     tags: ["AI", "Medical", "Healthcare Tech"]
   },
@@ -376,7 +409,7 @@ const achievements = [
     description: "Exhibited an AI-Based Medical Assistant for replicating doctor roles.",
     detailedDescription: "An interactive web+mobile solution for AI diagnosis and treatment prediction based on patient history and symptoms.",
     images: [I81, I82, I83],
-    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan-803658289",
+    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan/",
     githubUrl: "https://github.com/divakar02",
     tags: ["AI", "Expo", "Medical"]
   },
@@ -392,7 +425,7 @@ const achievements = [
     description: "Conceptualized a startup idea to boost local retail via E-commerce.",
     detailedDescription: "Designed a scalable B2B2C platform to onboard local retailers with simplified logistics, payment support, and real-time inventory monitoring.",
     images: [I91, I92, I93],
-    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan-803658289",
+    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan/",
     githubUrl: "https://github.com/divakar02",
     tags: ["E-commerce", "Startup", "Retail"]
   },
@@ -408,7 +441,7 @@ const achievements = [
     description: "Presented an AI-integrated mobile platform for Mental Health Assistance.",
     detailedDescription: "The app analyzed sentiment via voice & text, connected with therapists, and ensured privacy with end-to-end encrypted communication.",
     images: [I101, I102, I103],
-    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan-803658289",
+    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan/",
     githubUrl: "https://github.com/divakar02",
     tags: ["Mental Health", "AI", "Mobile App"]
   },
@@ -424,7 +457,7 @@ const achievements = [
     description: "Enhanced CCTV surveillance system for women safety using deep learning.",
     detailedDescription: "Introduced a blockchain-backed alert system for real-time surveillance and threat detection using object recognition in public areas.",
     images: [I111, I112, I113],
-    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan-803658289",
+    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan/",
     githubUrl: "https://github.com/divakar02",
     tags: ["CCTV", "Blockchain", "Safety"]
   },
@@ -440,10 +473,42 @@ const achievements = [
     description: "AI-Driven Blockchain-Secured CCTV System for Women’s Safety.",
     detailedDescription: "Recognized as a Pre Finalist at Unisys Innovation Program Year 16 for developing an AI-powered Blockchain-Secured CCTV surveillance system aimed at improving women’s safety through intelligent threat detection and real-time monitoring.",
     images: [I121, I122, I123],
-    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan-803658289",
+    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan/",
     githubUrl: "https://github.com/divakar02",
     tags: ["Machine Learning", "Gen-AI", "Blockchain", "Women Safety", ""]
-  }
+  },
+  {
+    id: 13,
+    title: "HACKERRUPT 2026 | 24h Hackathon",
+    position: "First Place",
+    venue: "CodeWork.Ai, SSPDL Alpha City, Navalur, OMR, Chennai",
+    category: "Hackathon",
+    date: "31 January 2026",
+    thumbnail: T13,
+    certificate: C13,
+    description: "Won 1st place with CARDIA, an AI-powered wearable cardiac health monitoring system.",
+    detailedDescription: "Developed CARDIA, an AI-powered wearable device for continuous cardiac monitoring using real-time biometric data such as heart rate and ECG. The system predicts potential heart risks using machine learning models and provides instant alerts in critical situations. Integrated with cloud infrastructure, it enables real-time health tracking, historical analysis, and personalized insights, making it a powerful preventive healthcare solution.",
+    images: [I131, I132, I133],
+    linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan/",
+    githubUrl: "https://github.com/divakar02",
+    tags: ["AI", "Wearable Tech", "Healthcare", "IoT", "Machine Learning"]
+  },
+  {
+  id: 14,
+  title: "COGNEBULA 26 | Startup Pitch",
+  position: "Second Place",
+  venue: "Velammal Engineering College, Chennai",
+  category: "Startup Pitch",
+  date: "7 February 2026",
+  thumbnail: T14,
+  certificate: C14,
+  description: "Won 1st place in Shark Tank (Startup Pitch) by presenting CARDIA, an AI-powered wearable cardiac health monitoring system.",
+  detailedDescription: "Presented CARDIA, an AI-powered wearable cardiac health monitoring system, at COGNEBULA’26 under the Shark Tank startup pitch event. The solution focused on continuous real-time heart monitoring using wearable sensors, AI-driven risk prediction, and emergency alert systems. The pitch highlighted its potential for preventive healthcare, scalability, and real-world impact, impressing judges with both technical depth and business viability.",
+  images: [I141, I142, I143],
+  linkedinUrl: "https://www.linkedin.com/in/divakar-ejilan/",
+  githubUrl: "https://github.com/divakar02",
+  tags: ["Startup Pitch", "AI", "Wearable Tech", "Healthcare", "Innovation"]
+}
 
 ];
 
@@ -458,7 +523,7 @@ const socialLinks = [
   {
     name: 'LinkedIn',
     icon: '💼',
-    url: 'https://www.linkedin.com/in/divakar-ejilan-803658289/',  
+    url: 'https://www.linkedin.com/in/divakar-ejilan//',  
     color: '#0077B5'
   },
   {

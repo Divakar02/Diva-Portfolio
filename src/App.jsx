@@ -1,6 +1,6 @@
 import { BrowserRouter } from "react-router-dom";
 
-import { Overview, Contact, Hero, Navbar,  Achievements, Certifications,Academics, Project} from "./components";
+import { Overview, Contact, Hero, Navbar,  Achievements, Certifications,Academics, Career, Project} from "./components";
 
 import React, { useEffect, useState } from 'react';
 import { GraduationCap, Award, MapPin, Calendar, TrendingUp } from 'lucide-react';
@@ -198,10 +198,12 @@ const App = () => {
         <Hero />
         <Overview/>
         <Academics/>
+        <Career />
         <Project/>
         <Certifications />
         <Achievements />
         <Contact />
+        
 
       </div>
     </BrowserRouter>

@@ -249,7 +249,7 @@ const ContactInfo = () => {
 
   const socialLinks = [
     { icon: SiGithub, href: 'https://github.com/divakar02', label: 'GitHub' },
-    { icon: SiLinkedin, href: 'https://www.linkedin.com/in/divakar-ejilan-803658289', label: 'LinkedIn' },
+    { icon: SiLinkedin, href: 'https://www.linkedin.com/in/divakar-ejilan/', label: 'LinkedIn' },
     { icon: SiX, href: 'https://x.com/divakarejilan', label: 'X' },
   ];
 

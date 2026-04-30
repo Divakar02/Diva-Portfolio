@@ -22,6 +22,8 @@ const T9 = `${BASE}assets/achievements/9/thumbnail.jpg`;
 const T10 = `${BASE}assets/achievements/10/thumbnail.jpg`;
 const T11 = `${BASE}assets/achievements/11/thumbnail.jpg`;
 const T12 = `${BASE}assets/achievements/12/thumbnail.jpg`;
+const T13 = `${BASE}assets/achievements/13/thumbnail.png`;
+const T14 = `${BASE}assets/achievements/14/thumbnail.jpg`;
 
 // Certificates
 const C1 = `${BASE}assets/achievements/1/certificate.jpg`;
@@ -36,6 +38,8 @@ const C9 = `${BASE}assets/achievements/9/certificate.jpg`;
 const C10 = `${BASE}assets/achievements/10/certificate.jpg`;
 const C11 = `${BASE}assets/achievements/11/certificate.jpg`;
 const C12 = `${BASE}assets/achievements/12/certificate.jpg`;
+const C13 = `${BASE}assets/achievements/13/certificate.jpg`;
+const C14 = `${BASE}assets/achievements/14/certificate.jpg`;
 
 // Images
 const I11 = `${BASE}assets/achievements/1/1.jpg`;
@@ -71,11 +75,21 @@ const I103 = `${BASE}assets/achievements/10/3.png`;
 const I111 = `${BASE}assets/achievements/11/1.png`;
 const I112 = `${BASE}assets/achievements/11/2.png`;
 const I113 = `${BASE}assets/achievements/11/3.png`;
+
 const I121 = `${BASE}assets/achievements/12/1.jpg`;
 const I122 = `${BASE}assets/achievements/12/2.jpg`;
 const I123 = `${BASE}assets/achievements/12/3.png`;
 
+const I131 = `${BASE}assets/achievements/13/1.jpg`;
+const I132 = `${BASE}assets/achievements/13/2.jpg`;
+const I133 = `${BASE}assets/achievements/13/3.png`;
+
+const I141 = `${BASE}assets/achievements/14/1.jpg`;
+const I142 = `${BASE}assets/achievements/14/2.jpg`;
+const I143 = `${BASE}assets/achievements/14/3.jpg`;
+
 //Project Images
+
 const P11 = `${BASE}assets/projects/zensafe/1.png`;
 const P12 = `${BASE}assets/projects/zensafe/2.png`;
 const P13 = `${BASE}assets/projects/zensafe/3.png`;
@@ -98,6 +112,12 @@ const P34 = `${BASE}assets/projects/infinitehealth/4.jpg`;
 const P35 = `${BASE}assets/projects/infinitehealth/5.jpg`;
 const P36 = `${BASE}assets/projects/infinitehealth/6.jpg`;
 
+//CARDIA Images
+const cardia1 = `${BASE}assets/projects/cardia/1.jpeg`;
+const cardia2 = `${BASE}assets/projects/cardia/2.jpeg`;
+const cardia3 = `${BASE}assets/projects/cardia/3.jpg`;
+const cardia4 = `${BASE}assets/projects/cardia/4.jpg`;
+const cardia5 = `${BASE}assets/projects/cardia/5.jpg`;
 
 export {
   flutter,
@@ -107,15 +127,17 @@ export {
   nptel_python,
   ocean_logo,
   nptel_logo,
-  T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12,
-  C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12,
+  T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12,T13,T14,
+  C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12,C13,C14,
   I11, I12, I13, I21, I22, I23, I31, I32, I33,
   I41, I42, I43, I51, I52, I53, I61, I62, I63,
   I71, I72, I73, I81, I82, I83, I91, I92, I93,
   I101, I102, I103, I111, I112, I113,
   I121, I122, I123,
+  I131, I132, I133,
+  I141, I142, I143,
   P11, P12, P13, P14, P15, P16, P17, P18,
  P21, P22, P23, P24, P25,
- P31, P32, P33, P34, P35, P36
-
+ P31, P32, P33, P34, P35, P36,
+ cardia1, cardia2,cardia3,cardia4,cardia5,
 };

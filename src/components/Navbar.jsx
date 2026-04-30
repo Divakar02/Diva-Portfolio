@@ -11,6 +11,7 @@ const Navbar = () => {
     { id: '#', label: 'Home', href: '#' },
     { id: 'overview', label: 'Overview', href: '#overview' },
     { id: 'academics', label: 'Academics', href: '#academics' },
+    { id: 'career', label: 'Career', href: '#career' },
     { id: 'projects', label: 'Projects', href: '#projects' },
     { id: 'certifications', label: 'Certification', href: '#certifications' },
     { id: 'achievements', label: 'Achievements', href: '#achievements' },
@@ -29,7 +30,7 @@ const Navbar = () => {
     {
       id: 'linkedin',
       icon: Linkedin,
-      href: 'https://www.linkedin.com/in/divakar-ejilan-803658289/',
+      href: 'https://www.linkedin.com/in/divakar-ejilan//',
       label: 'LinkedIn',
       color: 'from-blue-500 to-blue-600',
       hoverColor: 'hover:shadow-blue-500/25'
