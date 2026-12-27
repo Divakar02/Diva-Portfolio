@@ -13,9 +13,9 @@ const Academics = () => {
       institution: "Sri Manakula Vinayagar Engineering College",
       location: "Puducherry - 605107",
       batch: "2022 - 2026",
-      score: "9.23",
-      scoreType: "SGPA",
-      semester: "7th Semester",
+      score: "8.77",
+      scoreType: "CGPA",
+      semester: "First Class with Distinction",
       status: "ongoing",
       color: "from-violet-600 to-purple-700"
     },

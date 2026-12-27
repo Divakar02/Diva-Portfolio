@@ -1,860 +1,277 @@
-import { motion } from "framer-motion";
-import { styles } from "../styles";
-import React, { useState, useEffect } from 'react';
-import { Github, Linkedin, Twitter, Mail, Mailbox, MailCheck, MailMinus, MailIcon, MailX, MailboxIcon } from 'lucide-react'
-import { BiMailSend } from "react-icons/bi";
-import { MdEmail } from "react-icons/md";
-import { socialLinks } from "../constants";
-const Hero = () => {
+import React, { Suspense, lazy, useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  FileText,
+  Github,
+  Linkedin,
+  Mail,
+  ArrowDown,
+} from "lucide-react";
+import { profile } from "../constants";
 
-  const cutout_img = `${import.meta.env.BASE_URL}assets/cutout/cutout.png`;
-  const [activeSection, setActiveSection] = useState('home');
-  const [showSocialIcons, setShowSocialIcons] = useState(false);
+const HeroScene = lazy(() => import("./HeroScene"));
 
-  // Function to scroll to achievements section
-  const scrollToAchievements = () => {
-    const achievementsSection = document.getElementById('achievements');
-    if (achievementsSection) {
-      achievementsSection.scrollIntoView({ 
-        behavior: 'smooth',
-        block: 'start'
-      });
+const Hero = ({ onOpenResume }) => {
+  const [roleIdx, setRoleIdx] = useState(0);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setRoleIdx((prev) => (prev + 1) % profile.domains.length);
+    }, 2800);
+    return () => clearInterval(interval);
+  }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
     }
-    setActiveSection("achievements");
   };
 
-
+  const scrollTo = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
-    <section className="relative w-full h-screen mx-auto overflow-hidden">
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0">
-        {/* Gradient Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-primary via-black-100 to-tertiary opacity-90" />
-        
-        {/* Floating Geometric Shapes - Hidden on mobile for cleaner look */}
-        <div className="absolute inset-0 hidden md:block">
-          <motion.div
-            className="absolute top-20 left-10 w-20 h-20 border border-secondary/30 rotate-45"
-            animate={{
-              rotate: [45, 405],
-              scale: [1, 1.1, 1],
-            }}
-            transition={{
-              duration: 8,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-          />
-          <motion.div
-            className="absolute top-40 right-20 w-16 h-16 bg-gradient-to-r from-secondary/20 to-violet-500/20 rounded-full blur-sm"
-            animate={{
-              y: [0, -20, 0],
-              x: [0, 10, 0],
-            }}
-            transition={{
-              duration: 6,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-          <motion.div
-            className="absolute bottom-40 left-20 w-12 h-12 border-2 border-[#915EFF]/40 rounded-lg"
-            animate={{
-              rotate: [0, 180, 360],
-            }}
-            transition={{
-              duration: 10,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-          />
-        </div>
+    <section
+      id="home"
+      className="relative w-full min-h-[100svh] flex flex-col justify-center overflow-hidden pt-20 pb-12"
+    >
+      {/* Subtle architectural background */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-architectural-grid opacity-65"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -top-32 right-[-10%] w-[520px] h-[520px] rounded-full bg-accent/15 blur-[120px]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -bottom-32 left-[-10%] w-[460px] h-[460px] rounded-full bg-accent-cyan/10 blur-[120px]"
+        aria-hidden="true"
+      />
 
-        {/* Grid Pattern Overlay */}
-        <div 
-          className="absolute inset-0 opacity-10"
-          style={{
-            backgroundImage: `
-              linear-gradient(rgba(145, 94, 255, 0.1) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(145, 94, 255, 0.1) 1px, transparent 1px)
-            `,
-            backgroundSize: '50px 50px'
-          }}
-        />
-      </div>
+      {/* Lightweight Interactive 3D Dimension Lattice */}
+      <Suspense fallback={null}>
+        <HeroScene />
+      </Suspense>
 
-      {/* Mobile Layout - Restructured with text above image */}
-  {/* Mobile Layout - Enhanced Futuristic Design */}
-      <div className="md:hidden relative z-10 inset-0 top-[70px] max-w-7xl mx-auto px-6 flex flex-col justify-center h-[calc(100vh-120px)] overflow-hidden">
-        
-        {/* Enhanced Mobile Background Glow Effect */}
-        <motion.div
-          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-t from-[#915EFF]/25 via-secondary/15 to-transparent rounded-full blur-3xl"
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.6, 0.3],
-            rotate: [0, 180, 360],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-
-        {/* Floating Particles System */}
-        <div className="absolute inset-0 pointer-events-none">
-          {/* Particle 1 */}
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center my-auto">
+        {/* Left: Editorial Copy */}
+        <div className="lg:col-span-7 flex flex-col items-start text-left order-2 lg:order-1">
+          {/* Eyebrow */}
           <motion.div
-            className="absolute w-2 h-2 bg-[#915EFF]/60 rounded-full"
-            style={{ top: '20%', left: '15%' }}
-            animate={{
-              y: [0, -30, 0],
-              x: [0, 20, 0],
-              opacity: [0.6, 1, 0.6],
-              scale: [1, 1.5, 1],
-            }}
-            transition={{
-              duration: 6,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-          
-          {/* Particle 2 */}
-          <motion.div
-            className="absolute w-1 h-1 bg-secondary/80 rounded-full"
-            style={{ top: '60%', right: '20%' }}
-            animate={{
-              y: [0, -40, 0],
-              x: [0, -15, 0],
-              opacity: [0.8, 1, 0.8],
-            }}
-            transition={{
-              duration: 4,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 1,
-            }}
-          />
-          
-          {/* Particle 3 */}
-          <motion.div
-            className="absolute w-3 h-3 bg-[#915EFF]/40 rounded-full"
-            style={{ top: '80%', left: '25%' }}
-            animate={{
-              y: [0, -25, 0],
-              opacity: [0.4, 0.8, 0.4],
-              scale: [1, 1.2, 1],
-            }}
-            transition={{
-              duration: 5,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 2,
-            }}
-          />
-          
-          {/* Particle 4 */}
-          <motion.div
-            className="absolute w-1.5 h-1.5 bg-secondary/70 rounded-full"
-            style={{ top: '30%', right: '30%' }}
-            animate={{
-              y: [0, -35, 0],
-              x: [0, 10, 0],
-              opacity: [0.7, 1, 0.7],
-            }}
-            transition={{
-              duration: 7,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 0.5,
-            }}
-          />
-          
-          {/* Particle 5 */}
-          <motion.div
-            className="absolute w-2.5 h-2.5 bg-[#915EFF]/50 rounded-full"
-            style={{ top: '45%', left: '10%' }}
-            animate={{
-              y: [0, -20, 0],
-              opacity: [0.5, 0.9, 0.5],
-              scale: [1, 1.3, 1],
-            }}
-            transition={{
-              duration: 6.5,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 1.5,
-            }}
-          />
-          
-          {/* Particle 6 */}
-          <motion.div
-            className="absolute w-1 h-1 bg-secondary/90 rounded-full"
-            style={{ top: '70%', right: '15%' }}
-            animate={{
-              y: [0, -30, 0],
-              x: [0, -20, 0],
-              opacity: [0.9, 1, 0.9],
-            }}
-            transition={{
-              duration: 4.5,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 2.5,
-            }}
-          />
-        </div>
-
-        {/* Mobile Content Container - Enhanced with glass morphism */}
-        <div className="relative z-20 flex flex-col items-center text-center space-y-8">
-          
-          {/* Mobile Text Content - Enhanced with futuristic styling */}
-          <motion.div
-            className="flex flex-col items-center space-y-6 relative"
-            initial={{ opacity: 0, y: -30 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.3 }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-line bg-surface/75 backdrop-blur-md mb-6"
           >
-            {/* Subtle glow behind text */}
-            <motion.div
-              className="absolute inset-0 bg-gradient-to-r from-[#915EFF]/10 via-secondary/5 to-[#915EFF]/10 rounded-3xl blur-xl"
-              animate={{
-                scale: [1, 1.05, 1],
-                opacity: [0.1, 0.2, 0.1],
-              }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
-            
-            {/* Mobile Main Title - Enhanced typography */}
-            <motion.h1 
-              className="text-4xl sm:text-5xl font-bold text-white leading-tight relative z-10"
-              initial={{ opacity: 0, y: -30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.5 }}
-              style={{
-                textShadow: '0 0 20px rgba(145, 94, 255, 0.5)',
-                letterSpacing: '0.02em'
-              }}
-            >
-              Hi, I'm <span className="text-secondary relative">
-                Divakar
-                <motion.div
-                  className="absolute -inset-1 bg-gradient-to-r from-[#915EFF]/20 to-secondary/20 rounded-lg blur-sm"
-                  animate={{
-                    opacity: [0.2, 0.4, 0.2],
-                  }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                />
-              </span>
-            </motion.h1>
-
-            {/* Mobile Subtitle - Enhanced with glow effect */}
-            <motion.div 
-            className="text-lg sm:text-xl text-white-100 leading-relaxed max-w-sm relative z-10"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.7 }}
-            style={{
-              textShadow: '0 0 10px rgba(255, 255, 255, 0.3)',
-            }}
-          >
-            From sketch to system, I design experiences that{' '}
-            <span className="text-secondary font-semibold relative">
-              solve and inspire
-              <motion.div
-                className="absolute -bottom-0.5 left-0 right-0 h-0.5 bg-gradient-to-r from-[#915EFF] to-secondary"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.8, delay: 1.5 }}
-              />
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-cyan opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-cyan" />
             </span>
-            .
-          </motion.div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-secondary">
+              {profile.brand} · {profile.pillarsTagline}
+            </span>
           </motion.div>
 
-          {/* Mobile Image - Enhanced with holographic effect */}
-          <motion.div
-            className="relative"
-            initial={{ opacity: 0, scale: 0.7 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.9 }}
+          {/* Dominant Name */}
+          <motion.h1
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="font-display font-semibold tracking-[-0.04em] leading-[0.94] text-[clamp(2.85rem,7.2vw,5.4rem)] text-ink"
           >
-            {/* Enhanced Mobile Cutout Container */}
-            <div className="relative w-52 h-68 sm:w-60 sm:h-76 mx-auto">
-              {/* Multiple layered glow effects */}
-              <motion.div
-                className="absolute inset-0 bg-gradient-to-t from-[#915EFF]/40 via-secondary/20 to-transparent rounded-full blur-3xl transform scale-125"
-                animate={{
-                  scale: [1.25, 1.35, 1.25],
-                  opacity: [0.4, 0.6, 0.4],
-                  rotate: [0, 180, 360],
-                }}
-                transition={{
-                  duration: 6,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              />
-              
-              <motion.div
-                className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-[#915EFF]/20 to-transparent rounded-full blur-2xl transform scale-110"
-                animate={{
-                  scale: [1.1, 1.25, 1.1],
-                  opacity: [0.3, 0.5, 0.3],
-                  rotate: [360, 180, 0],
-                }}
-                transition={{
-                  duration: 8,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              />
-              
-              {/* Enhanced Mobile Image with holographic border */}
-              <div className="relative z-10 w-full h-full rounded-2xl overflow-hidden">
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-[#915EFF]/30 via-transparent to-secondary/30 rounded-2xl"
-                  animate={{
-                    background: [
-                      'linear-gradient(45deg, rgba(145, 94, 255, 0.3), transparent, rgba(46, 213, 115, 0.3))',
-                      'linear-gradient(135deg, rgba(46, 213, 115, 0.3), transparent, rgba(145, 94, 255, 0.3))',
-                      'linear-gradient(225deg, rgba(145, 94, 255, 0.3), transparent, rgba(46, 213, 115, 0.3))',
-                      'linear-gradient(315deg, rgba(46, 213, 115, 0.3), transparent, rgba(145, 94, 255, 0.3))',
-                    ],
-                  }}
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                />
-                
-                <motion.img 
-                  src={cutout_img}
-                  alt="Divakar Ejilan Professional Photo"
-                  className="relative z-10 w-full h-full object-cover object-center"
-                  style={{ 
-                    filter: 'drop-shadow(0 25px 50px rgba(145, 94, 255, 0.4)) contrast(1.1) brightness(1.05)',
-                    maskImage: 'linear-gradient(to bottom, black 0%, black 85%, transparent 100%)'
-                  }}
-                  animate={{
-                    y: [0, -12, 0],
-                  }}
-                  transition={{
-                    duration: 5,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                />
-              </div>
-              
-              {/* Enhanced floating elements with more dynamics */}
-              <motion.div
-                className="absolute -top-3 -right-3 w-10 h-10 bg-gradient-to-br from-[#915EFF]/40 to-[#915EFF]/60 rounded-xl flex items-center justify-center backdrop-blur-md border border-[#915EFF]/50 shadow-lg"
-                animate={{
-                  rotate: [0, 15, 0],
-                  scale: [1, 1.15, 1],
-                  y: [0, -5, 0],
-                }}
-                transition={{
-                  duration: 3,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              >
-                <span className="text-[#915EFF] text-lg">⚡</span>
-              </motion.div>
-              
-              <motion.div
-                className="absolute -bottom-3 -left-3 w-8 h-8 bg-gradient-to-br from-secondary/40 to-secondary/60 rounded-full flex items-center justify-center backdrop-blur-md border border-secondary/50 shadow-lg"
-                animate={{
-                  y: [0, -8, 0],
-                  rotate: [0, -10, 0],
-                  scale: [1, 1.2, 1],
-                }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 1,
-                }}
-              >
-                <span className="text-secondary text-sm">✨</span>
-              </motion.div>
-              
-              {/* Additional floating element */}
-              <motion.div
-                className="absolute top-1/2 -left-4 w-6 h-6 bg-gradient-to-br from-white/20 to-white/40 rounded-lg flex items-center justify-center backdrop-blur-sm border border-white/30"
-                animate={{
-                  x: [0, -8, 0],
-                  rotate: [0, 360, 0],
-                  opacity: [0.6, 1, 0.6],
-                }}
-                transition={{
-                  duration: 5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 2,
-                }}
-              >
-                <span className="text-white text-xs">◆</span>
-              </motion.div>
+            <span className="block">DIVAKAR</span>
+            <span className="block text-gradient-brand">EJILAN</span>
+          </motion.h1>
+
+          {/* Dynamic focus line */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.16 }}
+            className="mt-5 flex items-center gap-2.5 h-7"
+          >
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
+              Focus /
+            </span>
+            <div className="relative overflow-hidden h-6 min-w-[210px]">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={profile.domains[roleIdx]}
+                  initial={{ y: 16, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -16, opacity: 0 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 font-mono text-xs sm:text-sm font-medium text-accent-cyan flex items-center"
+                >
+                  {profile.domains[roleIdx]}
+                </motion.span>
+              </AnimatePresence>
             </div>
           </motion.div>
 
-          {/* Mobile CTA Buttons & Social Icons - Enhanced with futuristic styling */}
-          <motion.div 
-            className="flex flex-col items-center space-y-6 w-full max-w-xs"
-            initial={{ opacity: 0, y: 30 }}
+          {/* Exact Positioning Line */}
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 1.2 }}
+            transition={{ duration: 0.6, delay: 0.22 }}
+            className="mt-4 text-base sm:text-lg lg:text-xl text-ink-secondary leading-relaxed max-w-xl"
           >
-            {/* Enhanced View My Work Button */}
-            <motion.button
-              className="relative w-full px-8 py-4 bg-gradient-to-r from-[#915EFF] to-secondary text-white font-semibold rounded-xl shadow-2xl overflow-hidden"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={scrollToAchievements}
-            >
-              <motion.div
-                className="absolute inset-0 bg-gradient-to-r from-white/10 to-white/5"
-                animate={{
-                  x: ['-100%', '100%'],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              />
-              <span className="relative z-10">View My Work</span>
-            </motion.button>
-            
-            {/* Enhanced Mobile Social Icons */}
-            <motion.div
-              className="flex justify-center gap-5 py-3"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 1.4 }}
-            >
-              {/* Enhanced GitHub Icon */}
-              <motion.a
-                href="https://github.com/divakar02"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative w-14 h-14 rounded-xl flex items-center justify-center backdrop-blur-md border border-white/20 hover:border-secondary/50 transition-all duration-300 bg-white/10 group"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                whileHover={{ 
-                  scale: 1.15,
-                  backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                  boxShadow: '0 0 25px rgba(145, 94, 255, 0.4)'
-                }}
-                whileTap={{ scale: 0.9 }}
-              >
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-[#915EFF]/20 to-secondary/20 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  animate={{
-                    rotate: [0, 360],
-                  }}
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                />
-                <Github className="relative z-10 w-7 h-7 text-white" />
-              </motion.a>
+            {profile.positioning}
+          </motion.p>
 
-              {/* Enhanced LinkedIn Icon */}
-              <motion.a
-                href="https://www.linkedin.com/in/divakar-ejilan//"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative w-14 h-14 rounded-xl flex items-center justify-center backdrop-blur-md border border-white/20 hover:border-secondary/50 transition-all duration-300 bg-white/10 group"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                whileHover={{ 
-                  scale: 1.15,
-                  backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                  boxShadow: '0 0 25px rgba(145, 94, 255, 0.4)'
-                }}
-                whileTap={{ scale: 0.9 }}
-              >
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-secondary/20 to-[#915EFF]/20 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  animate={{
-                    rotate: [0, -360],
-                  }}
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                />
-                <Linkedin className="relative z-10 w-7 h-7 text-white" />
-              </motion.a>
+          {/* Primary CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
+            <button
+              type="button"
+              onClick={() => scrollTo("projects")}
+              className="group inline-flex items-center gap-2 px-5 py-3 rounded-full bg-ink text-canvas font-medium text-sm hover:opacity-90 transition-all"
+            >
+              Explore Projects
+              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
 
-              {/* Enhanced Mail Icon */}
-              <motion.a
-                href="mailto:ejilandivakar@gmail.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative w-14 h-14 rounded-xl flex items-center justify-center backdrop-blur-md border border-white/20 hover:border-secondary/50 transition-all duration-300 bg-white/10 group"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                whileHover={{ 
-                  scale: 1.15,
-                  backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                  boxShadow: '0 0 25px rgba(145, 94, 255, 0.4)'
-                }}
-                whileTap={{ scale: 0.9 }}
-              >
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-[#915EFF]/20 to-secondary/20 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  animate={{
-                    rotate: [0, 360],
-                  }}
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                />
-                <Mail className="relative z-10 w-7 h-7 text-white" />
-              </motion.a>
-            </motion.div>
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-line-strong bg-surface/70 backdrop-blur-md text-ink font-medium text-sm hover:bg-elevated transition-colors"
+            >
+              <FileText className="w-4 h-4 text-accent-cyan" />
+              Resume
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollTo("contact")}
+              className="inline-flex items-center gap-2 px-4 py-3 rounded-full text-ink-secondary hover:text-ink font-medium text-sm transition-colors"
+            >
+              Contact
+            </button>
+          </motion.div>
+
+          {/* Social & Copy Email Strip */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.38 }}
+            className="mt-8 pt-6 border-t border-line w-full max-w-md flex flex-wrap items-center gap-2.5"
+          >
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-line bg-surface/60 text-xs text-ink-secondary hover:text-ink hover:border-line-strong transition-colors"
+            >
+              <Github className="w-3.5 h-3.5" />
+              GitHub
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-line bg-surface/60 text-xs text-ink-secondary hover:text-ink hover:border-line-strong transition-colors"
+            >
+              <Linkedin className="w-3.5 h-3.5" />
+              LinkedIn
+            </a>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-line bg-surface/60 text-xs text-ink-secondary hover:text-ink hover:border-line-strong transition-colors"
+            >
+              {copied ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <span className="text-emerald-400">Email copied</span>
+                </>
+              ) : (
+                <>
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>Copy email</span>
+                  <Copy className="w-3 h-3 opacity-60" />
+                </>
+              )}
+            </button>
           </motion.div>
         </div>
-      </div>
 
-      {/* Desktop Layout */}
-<div className="hidden md:flex relative z-10 inset-0 top-[120px] max-w-7xl mx-auto px-6 lg:px-16 xl:px-20 flex-row items-center justify-between h-[calc(100vh-120px)]">
-  
-  {/* Left Side - Text Content */}
-  <div className="flex-1 max-w-2xl">
-    <motion.div
-      initial={{ opacity: 0, x: -50 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.8, delay: 0.2 }}
-      className="flex flex-col justify-center items-start"
-    >
-      {/* Decorative Line */}
-      <div className='flex items-center mb-8'>
-        <motion.div 
-          className='w-5 h-5 rounded-full bg-[#915EFF]'
-          animate={{
-            scale: [1, 1.2, 1],
-            boxShadow: ['0 0 0 0 rgba(145, 94, 255, 0.4)', '0 0 0 10px rgba(145, 94, 255, 0)', '0 0 0 0 rgba(145, 94, 255, 0)'],
-          }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-          }}
-        />
-        <motion.div 
-          className='w-32 h-1 bg-gradient-to-r from-[#915EFF] to-transparent ml-4'
-          initial={{ width: 0 }}
-          animate={{ width: 128 }}
-          transition={{ duration: 1, delay: 0.5 }}
-        />
-      </div>
-
-      {/* Main Heading */}
-      <motion.h1
-        className={`${styles.heroHeadText} text-white leading-tight`}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.4 }}
-      >
-        Hi, I'm <span className='text-transparent bg-clip-text bg-gradient-to-r from-[#915EFF] to-secondary'>Divakar Ejilan</span>
-      </motion.h1>
-
-      {/* Subtitle */}
-      <motion.div  
-        className={`${styles.heroSubText} mt-6 text-white-100 leading-relaxed`}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.6 }}
-      >
-        From sketch to system,<br />
-        I design experiences that <span className="text-secondary font-semibold">solve and inspire</span>.
-      </motion.div>
-
-      {/* Desktop CTA Buttons */}
-      <motion.div 
-        className="flex flex-row gap-4 mt-8"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.8 }}
-      >
-        <motion.button
-          className="px-8 py-3 bg-gradient-to-r from-[#915EFF] to-secondary text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
-          whileHover={{ scale: 1.05, boxShadow: "0 0 25px rgba(145, 94, 255, 0.5)" }}
-          whileTap={{ scale: 0.95 }}
-          onClick={scrollToAchievements}
-        >
-          View My Work
-        </motion.button>
-        
-        {/* Desktop Social Icons - Display directly */}
+        {/* Right: Studio Portrait Frame */}
         <motion.div
-          className="flex gap-3"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1 }}
+          initial={{ opacity: 0, scale: 0.94, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-5 flex justify-center lg:justify-end order-1 lg:order-2"
         >
-          {/* GitHub Icon */}
-          <motion.a
-            href="https://github.com/divakar02"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-12 h-12 rounded-lg flex items-center justify-center text-white backdrop-blur-sm border border-white/20 hover:border-secondary/50 transition-all duration-300 bg-white/10"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: 0.1 }}
-            whileHover={{ 
-              scale: 1.1,
-              backgroundColor: 'rgba(255, 255, 255, 0.2)',
-              boxShadow: '0 0 15px rgba(145, 94, 255, 0.3)'
-            }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Github className="w-6 h-6 text-white" />
-          </motion.a>
+          <div className="relative w-[240px] xs:w-[270px] sm:w-[320px] lg:w-[360px] aspect-[4/5]">
+            {/* Ambient halo */}
+            <div
+              className="absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-accent/20 via-transparent to-accent-cyan/15 blur-2xl"
+              aria-hidden="true"
+            />
+            {/* Architectural frame */}
+            <div className="relative w-full h-full rounded-[1.75rem] border border-line-strong bg-[#0c0a16] overflow-hidden shadow-glass group">
+              <img
+                src={profile.portrait}
+                alt="Portrait of Divakar Ejilan"
+                className="w-full h-full object-cover object-top scale-[1.03] transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                loading="eager"
+                decoding="async"
+              />
+              {/* Edge vignette to blend studio border smoothly */}
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 68% 72% at 50% 42%, transparent 48%, rgba(6,6,8,0.68) 88%, rgba(6,6,8,0.92) 100%)",
+                }}
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#060608] via-[#060608]/55 to-transparent" />
 
-          {/* LinkedIn Icon */}
-          <motion.a
-            href="https://www.linkedin.com/in/divakar-ejilan//"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-12 h-12 rounded-lg flex items-center justify-center text-white backdrop-blur-sm border border-white/20 hover:border-secondary/50 transition-all duration-300 bg-white/10"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: 0.2 }}
-            whileHover={{ 
-              scale: 1.1,
-              backgroundColor: 'rgba(255, 255, 255, 0.2)',
-              boxShadow: '0 0 15px rgba(145, 94, 255, 0.3)'
-            }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Linkedin className="w-6 h-6 text-white" />
-          </motion.a>
-
-          {/* Twitter/X Icon */}
-          <motion.a
-            href="mailto:ejilandivakar@gmail.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-12 h-12 rounded-lg flex items-center justify-center text-white backdrop-blur-sm border border-white/20 hover:border-secondary/50 transition-all duration-300 bg-white/10"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: 0.3 }}
-            whileHover={{ 
-              scale: 1.1,
-              backgroundColor: 'rgba(255, 255, 255, 0.2)',
-              boxShadow: '0 0 15px rgba(145, 94, 255, 0.3)'
-            }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Mail className="w-6 h-6 text-white" />
-          </motion.a>
+              {/* Subtle bottom label inside frame */}
+              <div className="absolute bottom-4 inset-x-4 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.18em] text-white/75">
+                <span>B.Tech IT · 2022–26</span>
+                <span className="text-accent-cyan">Puducherry, IN</span>
+              </div>
+            </div>
+          </div>
         </motion.div>
-      </motion.div>
-    </motion.div>
-  </div>
+      </div>
 
-  {/* Right Side - Professional Cutout (Desktop Only) */}
-  <motion.div
-    className="relative z-10 w-[700px] h-[700px] lg:w-[500px] lg:h-[650px] rounded-full overflow-hidden"
-    whileHover={{ 
-      scale: 1.02,
-    }}
-    transition={{ 
-      duration: 0.4,
-      ease: "easeOut",
-    }}
-    style={{
-      maskImage: `
-        radial-gradient(ellipse at center, 
-          rgba(0,0,0,1) 55%, 
-          rgba(0,0,0,0.8) 70%, 
-          rgba(0,0,0,0.4) 85%, 
-          rgba(0,0,0,0) 100%
-        )
-      `,
-      WebkitMaskImage: `
-        radial-gradient(ellipse at center, 
-          rgba(0,0,0,1) 55%, 
-          rgba(0,0,0,0.8) 70%, 
-          rgba(0,0,0,0.4) 85%, 
-          rgba(0,0,0,0) 100%
-        )
-      `,
-      backdropFilter: 'blur(2px)',
-      opacity: 0.95,
-    }}
-  >
-    {/* Subtle Professional Border */}
-    <motion.div
-      className="absolute inset-0 rounded-full border-2 border-white/10"
-      style={{
-        background: `
-          linear-gradient(135deg, 
-            rgba(255,255,255,0.1) 0%, 
-            rgba(255,255,255,0.05) 50%, 
-            rgba(255,255,255,0.02) 100%
-          )
-        `,
-        zIndex: -1,
-      }}
-      whileHover={{
-        borderColor: 'rgba(255,255,255,0.15)',
-      }}
-      transition={{ duration: 0.3 }}
-    />
-
-    {/* Primary Image */}
-    <motion.img 
-      src={cutout_img}
-      alt="Divakar Ejilan Professional Photo"
-      className="w-full h-full object-cover object-bottom"
-      style={{
-        filter: `
-          blur(0.2px) 
-          drop-shadow(0 10px 25px rgba(0, 0, 0, 0.15))
-          drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1))
-          contrast(1.02)
-          brightness(1.01)
-          saturate(1.05)
-        `,
-        opacity: 0.98,
-      }}
-      whileHover={{
-        filter: `
-          blur(0px) 
-          drop-shadow(0 12px 30px rgba(0, 0, 0, 0.2))
-          drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15))
-          contrast(1.03)
-          brightness(1.02)
-          saturate(1.08)
-        `,
-      }}
-      transition={{ duration: 0.3 }}
-    />
-
-    {/* Subtle Depth Enhancement */}
-    <motion.div
-      className="absolute inset-0 rounded-full pointer-events-none"
-      style={{
-        background: `
-          radial-gradient(
-            ellipse at center,
-            rgba(255, 255, 255, 0.08) 0%,
-            rgba(255, 255, 255, 0.03) 40%,
-            transparent 70%
-          )
-        `,
-        mixBlendMode: 'soft-light',
-      }}
-      animate={{
-        opacity: [0.6, 0.8, 0.6],
-      }}
-      transition={{
-        duration: 4,
-        repeat: Infinity,
-        ease: "easeInOut",
-      }}
-    />
-
-    {/* Professional Edge Definition */}
-    <motion.div
-      className="absolute inset-0 rounded-full pointer-events-none"
-      style={{
-        background: `
-          radial-gradient(
-            ellipse at center,
-            transparent 50%,
-            rgba(0, 0, 0, 0.05) 65%,
-            rgba(0, 0, 0, 0.1) 80%,
-            transparent 90%
-          )
-        `,
-        mixBlendMode: 'multiply',
-      }}
-      whileHover={{
-        background: `
-          radial-gradient(
-            ellipse at center,
-            transparent 50%,
-            rgba(0, 0, 0, 0.03) 65%,
-            rgba(0, 0, 0, 0.08) 80%,
-            transparent 90%
-          )
-        `,
-      }}
-      transition={{ duration: 0.3 }}
-    />
-
-    {/* Minimal Highlight Accent */}
-    <motion.div
-      className="absolute top-1/4 left-1/3 w-3 h-3 rounded-full pointer-events-none"
-      style={{
-        background: 'radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%)',
-        filter: 'blur(1px)',
-      }}
-      animate={{
-        opacity: [0.3, 0.6, 0.3],
-        scale: [0.9, 1.1, 0.9],
-      }}
-      transition={{
-        duration: 3,
-        repeat: Infinity,
-        ease: "easeInOut",
-      }}
-    />
-
-    {/* Hover State Enhancement */}
-    <motion.div
-      className="absolute inset-0 rounded-full pointer-events-none opacity-0"
-      style={{
-        background: `
-          radial-gradient(
-            circle at center,
-            rgba(255, 255, 255, 0.1) 0%,
-            rgba(255, 255, 255, 0.05) 40%,
-            transparent 70%
-          )
-        `,
-        mixBlendMode: 'overlay',
-      }}
-      whileHover={{
-        opacity: 0.8,
-      }}
-      transition={{
-        duration: 0.3,
-        ease: "easeOut",
-      }}
-    />
-  </motion.div>
-
-</div>
-      
+      {/* Scroll Indicator */}
+      <motion.button
+        type="button"
+        onClick={() => scrollTo("about")}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.9 }}
+        aria-label="Scroll to About section"
+        className="hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex-col items-center gap-1.5 text-ink-muted hover:text-ink transition-colors"
+      >
+        <span className="font-mono text-[10px] uppercase tracking-[0.25em]">
+          Scroll
+        </span>
+        <motion.span
+          animate={{ y: [0, 5, 0] }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <ArrowDown className="w-3.5 h-3.5" />
+        </motion.span>
+      </motion.button>
     </section>
   );
 };

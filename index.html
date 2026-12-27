@@ -1,10 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Divakar Ejilan Portfolio</title>
+    <title>Divakar Ejilan — Software Developer | AI, Full-Stack &amp; IoT</title>
+    <meta
+      name="description"
+      content="Portfolio of Divakar Ejilan (DIVA) — Design. Develop. Deploy. Software Developer focused on AI/ML, Full-Stack Development, Cloud, and IoT. B.Tech IT candidate, published researcher, and hackathon winner."
+    />
+    <meta
+      name="keywords"
+      content="Divakar Ejilan, DIVA, Software Developer, AI, Machine Learning, Full-Stack Developer, React, Flutter, Node.js, Python, IoT, Puducherry, Portfolio"
+    />
+    <meta name="author" content="Divakar Ejilan" />
+    <meta name="theme-color" content="#060608" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divakar-ejilan.vercel.app/" />
+    <meta property="og:title" content="Divakar Ejilan — Software Developer | AI, Full-Stack &amp; IoT" />
+    <meta
+      property="og:description"
+      content="Building intelligent digital experiences through design, engineering and innovation. The 3D Dimensions of Divakar — Design. Develop. Deploy."
+    />
+    <meta property="og:image" content="/assets/cutout/cutout.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Divakar Ejilan — Software Developer" />
+    <meta
+      name="twitter:description"
+      content="Building intelligent digital experiences through design, engineering and innovation."
+    />
+    <meta name="twitter:creator" content="@divakarejilan" />
+
+    <!-- Crisp geometric DIVA triple-line D favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060608'/%3E%3Cpath d='M16 14h16c10 0 18 8 18 18s-8 18-18 18H16V14z' fill='none' stroke='%2322D3EE' stroke-width='3'/%3E%3Cpath d='M22 20h10c6.6 0 12 5.4 12 12s-5.4 12-12 12H22V20z' fill='none' stroke='%237C5CFC' stroke-width='3'/%3E%3Cpath d='M28 26h4c3.3 0 6 2.7 6 6s-2.7 6-6 6h-4V26z' fill='none' stroke='%23F5F5F7' stroke-width='2.5'/%3E%3C/svg%3E"
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("diva-theme");
+          if (saved === "light") {
+            document.documentElement.classList.remove("dark");
+            document.documentElement.classList.add("light");
+          } else {
+            document.documentElement.classList.add("dark");
+            document.documentElement.classList.remove("light");
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
