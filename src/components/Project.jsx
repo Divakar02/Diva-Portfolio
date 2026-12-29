@@ -13,14 +13,7 @@ import {
 import { projects } from "../constants";
 import { styles } from "../styles";
 
-const FILTER_OPTIONS = [
-  "All",
-  "Full Stack",
-  "AI / ML",
-  "Mobile",
-  "IoT & Wearable",
-  "Web3 / Blockchain",
-];
+const FILTER_OPTIONS = ["All", "AI / ML", "IoT & Wearable", "Full Stack", "Public Safety", "Commerce"];
 
 const ProjectDetailModal = ({ project, onClose }) => {
   const [imgIdx, setImgIdx] = useState(0);
@@ -257,8 +250,8 @@ const ProjectDetailModal = ({ project, onClose }) => {
                         rel="noopener noreferrer"
                         className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-line-strong text-ink font-medium text-xs hover:bg-elevated transition-colors"
                       >
-                        Live Demo
                         <ArrowUpRight className="w-3.5 h-3.5" />
+                        Open Live Prototype
                       </a>
                     )}
                   </div>
@@ -295,15 +288,22 @@ const Project = () => {
           <div>
             <span className={styles.eyebrow}>
               <span className="w-6 h-px bg-accent-cyan" />
-              03 / Selected Work
+              03 / Signature Projects
             </span>
-            <h2 className={`${styles.heading} mt-4`}>Project Showcase</h2>
+            <h2 className={`${styles.heading} mt-4`}>Selected Projects<span className="text-accent-cyan">.</span></h2>
           </div>
           <p className="text-sm sm:text-base text-ink-secondary max-w-md">
-            Real prototypes spanning wearable healthcare AI, blockchain-secured
-            surveillance, cross-platform mobile apps, and intelligent diagnostics.
+            Three builds. Three different problems. One approach: turn useful ideas into working digital experiences.
           </p>
         </motion.div>
+
+        <div className="mt-8 flex flex-wrap gap-3 text-[11px] font-mono uppercase tracking-[0.14em] text-ink-muted">
+          <span>03 Signature Builds</span>
+          <span className="text-line-strong">/</span>
+          <span>Source + Live Prototype</span>
+          <span className="text-line-strong">/</span>
+          <span>Designed & Developed</span>
+        </div>
 
         {/* Category Filter */}
         <div className="mt-10 flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
@@ -403,11 +403,18 @@ const Project = () => {
                 </div>
 
                 {/* Body */}
-                <div className="p-6 flex flex-col flex-1">
+                <div className="p-6 sm:p-7 flex flex-col flex-1">
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-display text-lg sm:text-xl font-semibold text-ink leading-snug group-hover:text-accent-cyan transition-colors">
-                      {project.name}
-                    </h3>
+                    <div>
+                      <h3 className="font-display text-xl sm:text-2xl font-semibold text-ink leading-snug group-hover:text-accent-cyan transition-colors">
+                        {project.name}
+                      </h3>
+                      {project.subtitle && (
+                        <p className="mt-1.5 text-[11px] sm:text-xs font-mono uppercase tracking-[0.12em] text-accent-cyan/90">
+                          {project.subtitle}
+                        </p>
+                      )}
+                    </div>
                     <ArrowUpRight className="w-4 h-4 text-ink-muted shrink-0 mt-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-cyan" />
                   </div>
 
@@ -422,7 +429,8 @@ const Project = () => {
                     </p>
                   )}
 
-                  <div className="mt-5 pt-4 border-t border-line flex flex-wrap gap-1.5">
+                  <div className="mt-auto pt-5">
+                    <div className="flex flex-wrap gap-1.5 pb-4 border-b border-line">
                     {project.tags.slice(0, 4).map((tag) => (
                       <span
                         key={tag.name}
@@ -436,6 +444,30 @@ const Project = () => {
                         +{project.tags.length - 4}
                       </span>
                     )}
+                    </div>
+                    <div className="flex items-center gap-4 pt-4 text-xs font-medium">
+                      <a
+                        href={project.github_link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-2 text-ink hover:text-accent-cyan transition-colors"
+                      >
+                        <Github className="w-4 h-4" /> Source Code
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                      {project.live_link && (
+                        <a
+                          href={project.live_link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-2 text-accent-cyan hover:text-ink transition-colors"
+                        >
+                          Live Prototype <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               </motion.article>
