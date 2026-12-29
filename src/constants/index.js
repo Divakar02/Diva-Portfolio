@@ -19,6 +19,7 @@ import {
   P21, P22, P23, P24, P25,
   P31, P32, P33, P34, P35, P36,
   cardia1, cardia2, cardia3, cardia4, cardia5,
+  cardiaThumbnail, zensafeThumbnail, nearbyThumbnail,
 } from "./images";
 
 export const profile = {
@@ -226,6 +227,7 @@ const projects = [
       { name: "ESP32" },
       { name: "MCP / RAG" },
     ],
+    thumbnail: cardiaThumbnail,
     images: [cardia1, cardia2, cardia3, cardia4, cardia5],
     github_link: "https://github.com/Divakar02/CARDIA",
     github_label: "Source Code",
@@ -265,6 +267,7 @@ const projects = [
       { name: "REST API" },
       { name: "Recharts" },
     ],
+    thumbnail: zensafeThumbnail,
     images: [P11, P12, P13, P14, P15, P16, P17, P18],
     github_link: "https://github.com/Divakar02/zensafe-surveillance-intelligence",
     github_label: "Source Code",
@@ -302,6 +305,7 @@ const projects = [
       { name: "Tailwind CSS 4" },
       { name: "Lucide React" },
     ],
+    thumbnail: nearbyThumbnail,
     images: [P21, P22, P23, P24, P25],
     github_link: "https://github.com/Divakar02/nearby-local-commerce",
     github_label: "Source Code",
