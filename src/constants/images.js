@@ -88,6 +88,11 @@ const I141 = `${BASE}assets/achievements/14/1.jpg`;
 const I142 = `${BASE}assets/achievements/14/2.jpg`;
 const I143 = `${BASE}assets/achievements/14/3.jpg`;
 
+// Signature project card thumbnails
+const cardiaThumbnail = `${BASE}assets/projects/thumbnails/cardia.svg`;
+const zensafeThumbnail = `${BASE}assets/projects/thumbnails/zensafe.svg`;
+const nearbyThumbnail = `${BASE}assets/projects/thumbnails/nearby.svg`;
+
 //Project Images
 
 const P11 = `${BASE}assets/projects/zensafe/1.png`;
