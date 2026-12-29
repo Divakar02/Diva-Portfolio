@@ -361,7 +361,7 @@ const Project = () => {
                 {/* Thumbnail */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#0a0a0f] border-b border-line">
                   <img
-                    src={project.images[0]}
+                    src={project.thumbnail || project.images[0]}
                     alt={project.name}
                     loading="lazy"
                     decoding="async"
