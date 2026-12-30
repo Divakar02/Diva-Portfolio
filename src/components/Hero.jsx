@@ -66,7 +66,7 @@ const Hero = ({ onOpenResume }) => {
 
       <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center my-auto">
         {/* Left: Editorial Copy */}
-        <div className="lg:col-span-7 flex flex-col items-start text-left order-2 lg:order-1">
+        <div className="lg:col-span-8 flex flex-col items-start text-left order-2 lg:order-1">
           {/* Eyebrow */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -209,48 +209,6 @@ const Hero = ({ onOpenResume }) => {
             </button>
           </motion.div>
         </div>
-
-        {/* Right: Studio Portrait Frame */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-5 flex justify-center lg:justify-end order-1 lg:order-2"
-        >
-          <div className="relative w-[240px] xs:w-[270px] sm:w-[320px] lg:w-[360px] aspect-[4/5]">
-            {/* Ambient halo */}
-            <div
-              className="absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-accent/20 via-transparent to-accent-cyan/15 blur-2xl"
-              aria-hidden="true"
-            />
-            {/* Architectural frame */}
-            <div className="relative w-full h-full rounded-[1.75rem] border border-line-strong bg-[#0c0a16] overflow-hidden shadow-glass group">
-              <img
-                src={profile.portrait}
-                alt="Portrait of Divakar Ejilan"
-                className="w-full h-full object-cover object-top scale-[1.03] transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-                loading="eager"
-                decoding="async"
-              />
-              {/* Edge vignette to blend studio border smoothly */}
-              <div
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    "radial-gradient(ellipse 68% 72% at 50% 42%, transparent 48%, rgba(6,6,8,0.68) 88%, rgba(6,6,8,0.92) 100%)",
-                }}
-              />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#060608] via-[#060608]/55 to-transparent" />
-
-              {/* Subtle bottom label inside frame */}
-              <div className="absolute bottom-4 inset-x-4 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.18em] text-white/75">
-                <span>B.Tech IT · 2022–26</span>
-                <span className="text-accent-cyan">Puducherry, IN</span>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      </div>
 
       {/* Scroll Indicator */}
       <motion.button
