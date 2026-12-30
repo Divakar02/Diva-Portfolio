@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import * as THREE from "three";
+import { BufferGeometry, Float32BufferAttribute } from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { profile } from "../constants";
 import { useTheme } from "../context/ThemeContext";
@@ -55,9 +55,9 @@ const ParticlePortrait = ({ isLight }) => {
         }
       }
 
-      const nextGeometry = new THREE.BufferGeometry();
-      nextGeometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-      nextGeometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+      const nextGeometry = new BufferGeometry();
+      nextGeometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
+      nextGeometry.setAttribute("color", new Float32BufferAttribute(colors, 3));
       if (active) setGeometry(nextGeometry);
       else nextGeometry.dispose();
     };
