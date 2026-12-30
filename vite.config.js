@@ -7,13 +7,8 @@ export default defineConfig({
   base: process.env.GITHUB_ACTIONS === 'true' ? '/Diva-Portfolio/' : '/',
   plugins: [react()],
   build: {
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (id.includes('/node_modules/three/')) return 'three-vendor';
-          if (id.includes('/node_modules/@react-three/')) return 'react-three-vendor';
-        },
-      },
-    },
+    // The 3D portrait is intentionally loaded after the hero content.
+    // Its Three.js payload is deferred and compressed over the wire.
+    chunkSizeWarningLimit: 800,
   },
 });
