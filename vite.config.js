@@ -2,9 +2,10 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import viteImagemin from 'vite-plugin-imagemin';
 
-// https://vitejs.dev/config/
+// GitHub Pages hosts project sites under /<repository-name>/.
+// Keep the root path for Vercel and local deployments.
 export default defineConfig({
-  base: '/',
+  base: process.env.GITHUB_ACTIONS === 'true' ? '/Diva-Portfolio/' : '/',
   plugins: [
     react(),
     viteImagemin({
