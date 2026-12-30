@@ -23,6 +23,19 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
+      - name: Audit dependency vulnerabilities
+        shell: bash
+        run: |
+          npm audit --json > /tmp/npm-audit.json || true
+          node --input-type=commonjs <<'NODE'
+          const report = require('/tmp/npm-audit.json');
+          const summary = report.metadata?.vulnerabilities ?? {};
+          console.log('Dependency audit summary:', JSON.stringify(summary));
+          for (const [name, issue] of Object.entries(report.vulnerabilities ?? {})) {
+            const titles = [...new Set((issue.via ?? []).filter((item) => typeof item === 'object').map((item) => item.title))];
+            console.log(`${issue.severity.toUpperCase()} ${name} | direct=${issue.isDirect} | fix=${JSON.stringify(issue.fixAvailable)} | ${titles.join('; ')}`);
+          }
+          NODE
       - name: Build production bundle
         run: npm run build
 
