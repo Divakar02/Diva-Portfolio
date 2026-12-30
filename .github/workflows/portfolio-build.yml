@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      contents: read
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,7 +28,17 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
       - name: Apply compatible security updates
-        run: npm audit fix || true
+        run: npm audit fix
+      - name: Commit compatible security updates
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update vulnerable dependencies"
+            git push
+          fi
       - name: Upload updated dependency manifests
         uses: actions/upload-artifact@v4
         with:
