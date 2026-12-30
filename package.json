@@ -36,6 +36,7 @@
     "node": "22.x"
   },
   "overrides": {
-    "three-mesh-bvh": "^0.8.3"
+    "three-mesh-bvh": "^0.8.3",
+    "picomatch": ">=2.3.2"
   }
 }
