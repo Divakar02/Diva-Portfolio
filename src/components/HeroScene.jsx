@@ -8,7 +8,7 @@ const AmbientParticles = ({ isLight }) => {
   const pointsRef = useRef();
 
   const { geometry, basePositions, phases, speeds } = useMemo(() => {
-    const count = 520;
+    const count = 640;
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
     const phasesArray = new Float32Array(count);
@@ -16,19 +16,19 @@ const AmbientParticles = ({ isLight }) => {
 
     for (let i = 0; i < count; i++) {
       const i3 = i * 3;
-      positions[i3] = (Math.random() - 0.5) * 9.5;
-      positions[i3 + 1] = (Math.random() - 0.5) * 6.2;
-      positions[i3 + 2] = (Math.random() - 0.5) * 2.2;
+      positions[i3] = (Math.random() - 0.5) * 10;
+      positions[i3 + 1] = (Math.random() - 0.5) * 7;
+      positions[i3 + 2] = (Math.random() - 0.5) * 2.4;
 
-      // A restrained cyan-to-violet palette keeps the field luminous,
-      // without creating a grey cloud behind the portrait.
-      const violet = Math.random() > 0.52;
-      colors[i3] = violet ? 0.55 : 0.12;
-      colors[i3 + 1] = violet ? 0.43 : 0.78;
+      // Keep the background strictly in a luminous cyan / violet palette.
+      // No image-derived particles or grey particle cloud are rendered.
+      const violet = Math.random() > 0.5;
+      colors[i3] = violet ? 0.58 : 0.12;
+      colors[i3 + 1] = violet ? 0.42 : 0.82;
       colors[i3 + 2] = 1;
 
       phasesArray[i] = Math.random() * Math.PI * 2;
-      speedsArray[i] = 0.35 + Math.random() * 0.65;
+      speedsArray[i] = 0.35 + Math.random() * 0.7;
     }
 
     const nextGeometry = new BufferGeometry();
@@ -52,22 +52,24 @@ const AmbientParticles = ({ isLight }) => {
     for (let i = 0; i < phases.length; i++) {
       const i3 = i * 3;
       const drift = elapsed * speeds[i] + phases[i];
-      position.array[i3] = basePositions[i3] + Math.sin(drift * 0.42) * 0.12;
-      position.array[i3 + 1] = basePositions[i3 + 1] + Math.sin(drift) * 0.2;
+      position.array[i3] = basePositions[i3] + Math.sin(drift * 0.42) * 0.14;
+      position.array[i3 + 1] = basePositions[i3 + 1] + Math.sin(drift) * 0.22;
     }
     position.needsUpdate = true;
 
     pointsRef.current.rotation.y += Math.min(delta, 0.04) * 0.012;
     pointsRef.current.rotation.z = Math.sin(elapsed * 0.12) * 0.012;
+    pointsRef.current.material.opacity =
+      (isLight ? 0.3 : 0.58) + Math.sin(elapsed * 1.1) * 0.08;
   });
 
   return (
     <points ref={pointsRef} geometry={geometry}>
       <pointsMaterial
         vertexColors
-        size={isLight ? 0.014 : 0.019}
+        size={isLight ? 0.014 : 0.02}
         transparent
-        opacity={isLight ? 0.42 : 0.72}
+        opacity={isLight ? 0.3 : 0.58}
         depthWrite={false}
         sizeAttenuation
       />
@@ -79,11 +81,19 @@ const OrbitLines = ({ isLight }) => (
   <group>
     <mesh rotation={[Math.PI / 2.2, 0.1, 0]} position={[0.2, -0.08, -0.7]}>
       <torusGeometry args={[2.55, 0.004, 8, 180]} />
-      <meshBasicMaterial color={isLight ? "#0891b2" : "#22d3ee"} transparent opacity={0.2} />
+      <meshBasicMaterial
+        color={isLight ? "#0891b2" : "#22d3ee"}
+        transparent
+        opacity={0.2}
+      />
     </mesh>
     <mesh rotation={[1.15, -0.3, 0.35]} position={[0.2, -0.08, -0.85]}>
       <torusGeometry args={[2.85, 0.003, 8, 180]} />
-      <meshBasicMaterial color={isLight ? "#7c3aed" : "#8b7cff"} transparent opacity={0.16} />
+      <meshBasicMaterial
+        color={isLight ? "#7c3aed" : "#8b7cff"}
+        transparent
+        opacity={0.16}
+      />
     </mesh>
   </group>
 );
