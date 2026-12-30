@@ -17,6 +17,26 @@ const HeroScene = lazy(() => import("./HeroScene"));
 const Hero = ({ onOpenResume }) => {
   const [roleIdx, setRoleIdx] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [showScene, setShowScene] = useState(false);
+
+  useEffect(() => {
+    let idleHandle;
+    let timeoutHandle;
+    const revealScene = () => setShowScene(true);
+
+    if ("requestIdleCallback" in window) {
+      idleHandle = window.requestIdleCallback(revealScene, { timeout: 1600 });
+    } else {
+      timeoutHandle = window.setTimeout(revealScene, 700);
+    }
+
+    return () => {
+      if (idleHandle !== undefined && "cancelIdleCallback" in window) {
+        window.cancelIdleCallback(idleHandle);
+      }
+      if (timeoutHandle !== undefined) window.clearTimeout(timeoutHandle);
+    };
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -59,10 +79,12 @@ const Hero = ({ onOpenResume }) => {
         aria-hidden="true"
       />
 
-      {/* Lightweight Interactive 3D Dimension Lattice */}
-      <Suspense fallback={null}>
-        <HeroScene />
-      </Suspense>
+      {/* Defer the 3D scene until the browser is idle so hero copy renders first. */}
+      {showScene && (
+        <Suspense fallback={null}>
+          <HeroScene />
+        </Suspense>
+      )}
 
       <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center my-auto">
         {/* Left: Editorial Copy */}
