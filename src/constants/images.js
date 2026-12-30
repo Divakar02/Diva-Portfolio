@@ -144,5 +144,6 @@ export {
   P11, P12, P13, P14, P15, P16, P17, P18,
  P21, P22, P23, P24, P25,
  P31, P32, P33, P34, P35, P36,
- cardia1, cardia2,cardia3,cardia4,cardia5,
+  cardia1, cardia2, cardia3, cardia4, cardia5,
+  cardiaThumbnail, zensafeThumbnail, nearbyThumbnail,
 };
