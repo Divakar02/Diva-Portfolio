@@ -209,6 +209,7 @@ const Hero = ({ onOpenResume }) => {
             </button>
           </motion.div>
         </div>
+      </div>
 
       {/* Scroll Indicator */}
       <motion.button
